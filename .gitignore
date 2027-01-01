@@ -1,0 +1,14 @@
+# Saved collections and responses: they may contain tokens or passwords
+data/
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# IDE settings
+.idea/
+
+# Local environment files
+.env*

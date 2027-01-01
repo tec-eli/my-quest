@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:">
+  <title>my-quest</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside id="sidebar">
+    <header>
+      <h1>Collections</h1>
+      <button id="new-collection" class="quiet" title="Create a collection">+ New</button>
+    </header>
+    <nav id="tree" aria-label="Collections"></nav>
+  </aside>
+
+  <main>
+    <div id="tabs"></div>
+
+    <section id="request" aria-label="Request">
+      <div id="title-row">
+        <span id="breadcrumb"></span>
+        <div id="save-buttons">
+          <button id="save-as" title="Save as a new request (Ctrl+Shift+S)" hidden>Save as…</button>
+          <button id="save" title="Save request (Ctrl+S)">Save</button>
+        </div>
+      </div>
+      <form id="url-row">
+        <select id="method" aria-label="Method"></select>
+        <input id="url" type="text" spellcheck="false" autocomplete="off"
+               aria-label="URL" placeholder="https://api.example.com/users">
+        <button id="send" type="submit" class="primary" title="Send (Ctrl+Enter)">Send</button>
+      </form>
+      <div id="sections" class="switcher"></div>
+      <div id="section-body"></div>
+    </section>
+
+    <div id="splitter" role="separator" aria-orientation="horizontal"></div>
+
+    <section id="response" aria-label="Response"></section>
+  </main>
+
+  <dialog id="modal"></dialog>
+  <div id="menu" role="menu" hidden></div>
+  <div id="toast" role="status" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
