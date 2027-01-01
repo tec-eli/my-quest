@@ -52,6 +52,12 @@
           ]
         },
         {
+          "target": "msi",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
           "target": "portable",
           "arch": [
             "x64"
@@ -67,6 +73,12 @@
       "createStartMenuShortcut": true,
       "deleteAppDataOnUninstall": false,
       "artifactName": "${productName}-setup-${version}.${ext}"
+    },
+    "msi": {
+      "artifactName": "${productName}-setup-${version}.${ext}",
+      "additionalLightArgs": [
+        "-sval"
+      ]
     },
     "portable": {
       "artifactName": "${productName}-portable-${version}.${ext}"

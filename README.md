@@ -32,6 +32,7 @@ Get the latest version from the [Releases](../../releases) page:
 | System | File |
 | --- | --- |
 | Windows, installer | `my-quest-setup-x.y.z.exe` |
+| Windows, MSI for managed deployment | `my-quest-setup-x.y.z.msi` |
 | Windows, no installation | `my-quest-portable-x.y.z.exe` |
 | macOS, Apple Silicon | `my-quest-mac-arm64-x.y.z.dmg` |
 | macOS, Intel | `my-quest-mac-x64-x.y.z.dmg` |

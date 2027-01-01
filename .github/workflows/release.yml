@@ -21,7 +21,8 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      # No install scripts: electron-builder downloads Electron itself.
+      - run: npm ci --ignore-scripts
       - run: npm test
       - run: npm run dist
       - uses: actions/upload-artifact@v7
@@ -29,6 +30,7 @@ jobs:
           name: ${{ matrix.os }}
           path: |
             dist/*.exe
+            dist/*.msi
             dist/*.dmg
             dist/*.AppImage
             dist/*.deb
