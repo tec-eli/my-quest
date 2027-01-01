@@ -7,7 +7,7 @@ Thanks for your interest. Bug reports, ideas and pull requests are welcome.
 Open an issue with:
 
 - What you did, what you expected and what happened.
-- Your my-quest and Windows versions.
+- Your my-quest version and operating system.
 - A minimal request that reproduces the problem, **without real tokens or passwords**.
 
 Please do not report security vulnerabilities in a public issue. Use **Security → Report a vulnerability** on the GitHub repository instead.
@@ -68,10 +68,15 @@ There is no bundler or build step for development.
 
 ## Releasing (maintainers)
 
-1. `npm version patch` (or `minor` / `major`).
-2. `npm run dist`.
-3. `git push --follow-tags`.
-4. Create a GitHub release for the tag and attach the setup and portable executables from `dist/`.
+The [release workflow](.github/workflows/release.yml) builds Windows, macOS and Linux packages.
+
+1. `npm version patch` (or `minor` / `major`), which commits and tags the new version.
+2. `git push --follow-tags`.
+3. When the workflow finishes, review the draft release on GitHub and publish it.
+
+You can also publish a release from the GitHub UI with a new `v*` tag: the workflow attaches the packages to it when it finishes.
+
+To check the builds without releasing, run the workflow by hand from the **Actions** tab and download its artifacts.
 
 ## License
 

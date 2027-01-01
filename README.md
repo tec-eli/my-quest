@@ -27,16 +27,32 @@ It is built with Electron, so the download is about 100 MB. "Lightweight" refers
 
 ## Download
 
-Get the latest version from the [Releases](../../releases) page (Windows x64):
+Get the latest version from the [Releases](../../releases) page:
 
-| File | Use it when |
+| System | File |
 | --- | --- |
-| `my-quest-setup-x.y.z.exe` | You want it installed, with shortcuts |
-| `my-quest-portable-x.y.z.exe` | You want to run it without installing |
+| Windows, installer | `my-quest-setup-x.y.z.exe` |
+| Windows, no installation | `my-quest-portable-x.y.z.exe` |
+| macOS, Apple Silicon | `my-quest-mac-arm64-x.y.z.dmg` |
+| macOS, Intel | `my-quest-mac-x64-x.y.z.dmg` |
+| Linux, any distribution | `my-quest-linux-x86_64-x.y.z.AppImage` |
+| Debian and Ubuntu | `my-quest-linux-amd64-x.y.z.deb` |
 
-The executables are not code-signed yet, so Windows SmartScreen may show "Windows protected your PC". Click **More info → Run anyway**, or [run it from source](#development).
+my-quest is developed on Windows. The macOS and Linux builds are less tested, so please report any problem.
+
+### First launch
+
+The builds are not signed with a paid certificate, so your system may warn you:
+
+- **Windows:** in "Windows protected your PC", click **More info → Run anyway**.
+- **macOS:** try to open the app once, then go to **System Settings → Privacy & Security** and click **Open Anyway**.
+- **Linux:** make the AppImage executable first with `chmod +x my-quest-*.AppImage`.
+
+You can also [run it from source](#development).
 
 ## Keyboard shortcuts
+
+On macOS, use `Cmd` instead of `Ctrl`.
 
 | Shortcut | Action |
 | --- | --- |
@@ -51,7 +67,9 @@ The executables are not code-signed yet, so Windows SmartScreen may show "Window
 
 Collections and saved responses are stored in `collections.json`:
 
-- Installed or portable app: `%APPDATA%\my-quest\data\`
+- Windows: `%APPDATA%\my-quest\data\`
+- macOS: `~/Library/Application Support/my-quest/data/`
+- Linux: `~/.config/my-quest/data/`
 - Running from source: `data/` inside the project folder (ignored by git)
 
 Set the `MY_QUEST_DATA_DIR` environment variable to use another folder.
@@ -76,7 +94,7 @@ npm start
 | --- | --- |
 | `npm start` | Runs the app |
 | `npm test` | Runs the tests |
-| `npm run dist` | Builds the Windows installer and portable executable into `dist/` |
+| `npm run dist` | Builds the packages for your operating system into `dist/` |
 
 On Windows you can also double-click `my-quest.cmd`, which installs the dependencies the first time and opens the app.
 

@@ -92,7 +92,12 @@ if (!app.requestSingleInstanceLock()) {
   });
   app.on('window-all-closed', () => app.quit());
   app.whenReady().then(() => {
-    Menu.setApplicationMenu(null);
+    // macOS needs a menu for Cmd+C, Cmd+V and Cmd+Q to work. There is no File menu on
+    // purpose: its Cmd+W would close the window instead of the tab.
+    const macMenu = [{ role: 'appMenu' }, { role: 'editMenu' }, { role: 'windowMenu' }];
+    Menu.setApplicationMenu(
+      process.platform === 'darwin' ? Menu.buildFromTemplate(macMenu) : null,
+    );
     createWindow();
   });
 }

@@ -14,7 +14,7 @@
   --blue: light-dark(#1f62b8, #76b3f7);
   --violet: light-dark(#7a3fb0, #c79bf2);
   --red: light-dark(#bb2d2d, #f48080);
-  --mono: "Cascadia Code", "Cascadia Mono", Consolas, monospace;
+  --mono: "Cascadia Code", "Cascadia Mono", Consolas, Menlo, "DejaVu Sans Mono", monospace;
 }
 
 * { box-sizing: border-box; }

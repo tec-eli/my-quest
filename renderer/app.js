@@ -4,6 +4,8 @@ import {
 
 const METHODS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'];
 const MAX_VISIBLE_CHARS = 500_000;
+const IS_MAC = navigator.platform.startsWith('Mac');
+const MOD_KEY = IS_MAC ? 'Cmd' : 'Ctrl';
 
 const $ = (selector) => document.querySelector(selector);
 const uid = () => crypto.randomUUID();
@@ -364,7 +366,7 @@ function renderTabs() {
         h('span', { class: 'label' }, tab.draft.name)),
       h('button', { class: 'close', 'aria-label': `Close ${tab.draft.name}`, onclick: () => closeTab(tab) },
         h('span', { class: 'dot' }, '●'), h('span', { class: 'x' }, '×')))),
-    h('button', { class: 'add', title: 'New request (Ctrl+T)', 'aria-label': 'New request', onclick: newTab }, '+'));
+    h('button', { class: 'add', title: `New request (${MOD_KEY}+T)`, 'aria-label': 'New request', onclick: newTab }, '+'));
   $('#tabs .active')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
 
@@ -766,6 +768,9 @@ function renderAll() {
 }
 
 function bindEvents() {
+  for (const el of document.querySelectorAll('[title*="Ctrl+"]')) {
+    el.title = el.title.replace('Ctrl', MOD_KEY);
+  }
   $('#method').append(...METHODS.map((m) => h('option', { value: m }, m)));
   $('#method').addEventListener('change', (event) => {
     active.draft.method = event.target.value;
@@ -788,7 +793,8 @@ function bindEvents() {
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') closeMenu();
-    if (!event.ctrlKey || event.altKey || $('#modal').open) return;
+    const mod = IS_MAC ? event.metaKey : event.ctrlKey;
+    if (!mod || event.altKey || $('#modal').open) return;
     const shortcut = event.shiftKey ? { s: () => saveAsNew(active) }[event.key.toLowerCase()] : {
       enter: () => { if (!active.sendId) sendOrCancel(); },
       s: () => saveRequest(active),

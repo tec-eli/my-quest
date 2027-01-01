@@ -1,10 +1,15 @@
 {
   "name": "my-quest",
   "productName": "my-quest",
-  "version": "0.1.1",
+  "version": "1.0.0",
   "description": "Lightweight desktop HTTP client with collections stored on your machine",
   "author": "tec-eli",
   "license": "Apache-2.0",
+  "homepage": "https://github.com/tec-eli/my-quest",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tec-eli/my-quest.git"
+  },
   "private": true,
   "type": "module",
   "main": "src/main.js",
@@ -12,7 +17,7 @@
     "postinstall": "install-electron",
     "start": "electron .",
     "test": "node --test",
-    "dist": "electron-builder --win --publish never"
+    "dist": "electron-builder --publish never"
   },
   "devDependencies": {
     "electron": "^45.8.3",
@@ -65,6 +70,43 @@
     },
     "portable": {
       "artifactName": "${productName}-portable-${version}.${ext}"
+    },
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "identity": "-",
+      "hardenedRuntime": false,
+      "artifactName": "${productName}-mac-${arch}-${version}.${ext}"
+    },
+    "linux": {
+      "category": "Development",
+      "maintainer": "tec-eli <231124951+tec-eli@users.noreply.github.com>",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "${productName}-linux-${arch}-${version}.${ext}"
+    },
+    "toolsets": {
+      "appimage": "1.0.3"
     }
   }
 }
